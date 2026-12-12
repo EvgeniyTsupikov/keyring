@@ -77,7 +77,12 @@ jobs:
           def mirror = 'https://maven-central.storage-download.googleapis.com/maven2/'
           // Репозитории из settings: добавляются до самого settings-скрипта — первыми.
           beforeSettings { settings ->
-            settings.pluginManagement.repositories { maven { url mirror } }
+            // Объявленный репозиторий отменяет Gradle Plugin Portal по умолчанию —
+            // возвращаем его явно (там, например, плагин kotlin-dsl).
+            settings.pluginManagement.repositories {
+              maven { url mirror }
+              gradlePluginPortal()
+            }
             settings.dependencyResolutionManagement.repositories { maven { url mirror } }
           }
           // Репозитории проектов — только там, где settings их разрешают.
