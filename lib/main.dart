@@ -4,6 +4,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'l10n/app_localizations.dart';
 import 'pages/keyring_page.dart';
+import 'pages/onboarding_page.dart';
+import 'services/app_prefs.dart';
 import 'services/device_authenticator.dart';
 import 'widgets/app_lock_gate.dart';
 import 'widgets/storage_gate.dart';
@@ -17,18 +19,24 @@ void main() async {
   
   // Загрузка настроек
   final prefs = await SharedPreferences.getInstance();
-  final isDark = prefs.getBool('isDarkTheme') ?? false;
-  final languageCode = prefs.getString('languageCode') ?? 'ru';
+  final isDark = prefs.getBool(AppPrefs.darkThemeKey) ?? AppPrefs.defaultDark;
+  final languageCode =
+      prefs.getString(AppPrefs.languageKey) ?? AppPrefs.defaultLanguage;
+  final onboardingDone = prefs.getBool(AppPrefs.onboardingDoneKey) ?? false;
   
   runApp(MyApp(
     initialDark: isDark,
     initialLocale: Locale(languageCode),
+    onboardingDone: onboardingDone,
   ));
 }
 
 class MyApp extends StatefulWidget {
   final bool initialDark;
   final Locale initialLocale;
+
+  /// Окно первого запуска уже пройдено.
+  final bool onboardingDone;
 
   /// Проверка личности при входе; в тестах подменяется.
   final DeviceAuthenticator? authenticator;
@@ -40,6 +48,7 @@ class MyApp extends StatefulWidget {
     super.key,
     required this.initialDark,
     required this.initialLocale,
+    this.onboardingDone = true,
     this.authenticator,
     this.openStorage = openStorageDefault,
   });
@@ -51,6 +60,7 @@ class MyApp extends StatefulWidget {
 class _MyAppState extends State<MyApp> {
   late bool _isDark;
   late Locale _locale;
+  late bool _onboardingDone = widget.onboardingDone;
   late final DeviceAuthenticator _authenticator =
       widget.authenticator ?? LocalAuthDeviceAuthenticator();
 
@@ -92,12 +102,23 @@ class _MyAppState extends State<MyApp> {
       locale: _locale,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
-      // Блокировка над навигатором — закрывает и открытые страницы.
-      builder: (context, child) => AppLockGate(
-        authenticator: _authenticator,
-        child: child ?? const SizedBox.shrink(),
-      ),
-      home: StorageGate(
+      // Блокировка над навигатором — закрывает и открытые страницы. В окне
+      // первого запуска секретов нет, поэтому оно показывается до блокировки.
+      builder: (context, child) => _onboardingDone
+          ? AppLockGate(
+              authenticator: _authenticator,
+              child: child ?? const SizedBox.shrink(),
+            )
+          : child ?? const SizedBox.shrink(),
+      home: !_onboardingDone
+          ? OnboardingPage(
+              isDark: _isDark,
+              locale: _locale,
+              onThemeChanged: _toggleTheme,
+              onLanguageChanged: _changeLanguage,
+              onDone: () => setState(() => _onboardingDone = true),
+            )
+          : StorageGate(
         open: widget.openStorage,
         builder: (context) => KeyRingPage(
           onThemeChanged: _toggleTheme,

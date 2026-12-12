@@ -56,4 +56,30 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get aboutLicense =>
       'Free software: GNU GPL v3 license; author attribution must be preserved. Source code: github.com/EvgeniyTsupikov/keyring';
+
+  @override
+  String get onboardingTitle => 'Welcome to Keyring';
+
+  @override
+  String get onboardingDescription =>
+      'Keyring keeps your logins and passwords on this phone only — no servers, no cloud, no sync. Passwords are encrypted, and access is protected by your phone\'s fingerprint or PIN. Free and open-source software.';
+
+  @override
+  String get languageLabel => 'Language';
+
+  @override
+  String get themeLabel => 'Theme';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get onboardingStart => 'Get started';
+
+  @override
+  String get onboardingSettingsHint =>
+      'You can change the language and theme in Settings.';
 }

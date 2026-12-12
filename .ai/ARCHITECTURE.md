@@ -19,7 +19,12 @@ MaterialApp
 
 ## Файлы
 
-- `lib/main.dart` — `MyApp`: тема, язык, локализация, сборка дерева.
+- `lib/main.dart` — `MyApp`: тема, язык, локализация, сборка дерева. Пока
+  окно первого запуска не пройдено, `home` — `OnboardingPage`, а блокировки нет.
+- `lib/pages/onboarding_page.dart` — окно первого запуска: описание, язык,
+  тема; «Начать» сохраняет выбор и флаг `onboardingDone`.
+- `lib/services/app_prefs.dart` — ключи и значения по умолчанию для
+  `SharedPreferences` (тема по умолчанию — тёмная).
 - `lib/widgets/app_lock_gate.dart` — `AppLockGate`: экран блокировки,
   предупреждение «Телефон не защищён», повторная блокировка по таймеру.
 - `lib/widgets/storage_gate.dart` — `openStorageDefault()` и `StorageGate`:

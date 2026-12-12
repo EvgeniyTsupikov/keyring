@@ -57,4 +57,30 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get aboutLicense =>
       'Свободная программа: лицензия GNU GPL v3 с требованием сохранять указание авторства. Исходный код: github.com/EvgeniyTsupikov/keyring';
+
+  @override
+  String get onboardingTitle => 'Добро пожаловать в Ключницу';
+
+  @override
+  String get onboardingDescription =>
+      'Ключница хранит логины и пароли только на этом телефоне — без серверов, облака и синхронизации. Пароли зашифрованы, а вход защищён отпечатком или PIN-кодом телефона. Свободная программа с открытым кодом.';
+
+  @override
+  String get languageLabel => 'Язык';
+
+  @override
+  String get themeLabel => 'Тема';
+
+  @override
+  String get themeDark => 'Тёмная';
+
+  @override
+  String get themeLight => 'Светлая';
+
+  @override
+  String get onboardingStart => 'Начать';
+
+  @override
+  String get onboardingSettingsHint =>
+      'Язык и тему можно поменять в настройках.';
 }

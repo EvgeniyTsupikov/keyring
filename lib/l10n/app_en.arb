@@ -14,5 +14,13 @@
   "keyMissingBody": "There are saved entries, but the key to decrypt them is missing. No new key was created, so the entries are not lost. This can happen after moving data to another phone or resetting the screen lock.",
   "retryButton": "Try again",
   "aboutAuthor": "Author: Evgeniy Tsupikov",
-  "aboutLicense": "Free software: GNU GPL v3 license; author attribution must be preserved. Source code: github.com/EvgeniyTsupikov/keyring"
+  "aboutLicense": "Free software: GNU GPL v3 license; author attribution must be preserved. Source code: github.com/EvgeniyTsupikov/keyring",
+  "onboardingTitle": "Welcome to Keyring",
+  "onboardingDescription": "Keyring keeps your logins and passwords on this phone only — no servers, no cloud, no sync. Passwords are encrypted, and access is protected by your phone's fingerprint or PIN. Free and open-source software.",
+  "languageLabel": "Language",
+  "themeLabel": "Theme",
+  "themeDark": "Dark",
+  "themeLight": "Light",
+  "onboardingStart": "Get started",
+  "onboardingSettingsHint": "You can change the language and theme in Settings."
 }

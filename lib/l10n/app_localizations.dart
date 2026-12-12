@@ -184,6 +184,54 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Свободная программа: лицензия GNU GPL v3 с требованием сохранять указание авторства. Исходный код: github.com/EvgeniyTsupikov/keyring'**
   String get aboutLicense;
+
+  /// No description provided for @onboardingTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добро пожаловать в Ключницу'**
+  String get onboardingTitle;
+
+  /// No description provided for @onboardingDescription.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ключница хранит логины и пароли только на этом телефоне — без серверов, облака и синхронизации. Пароли зашифрованы, а вход защищён отпечатком или PIN-кодом телефона. Свободная программа с открытым кодом.'**
+  String get onboardingDescription;
+
+  /// No description provided for @languageLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Язык'**
+  String get languageLabel;
+
+  /// No description provided for @themeLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Тема'**
+  String get themeLabel;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In ru, this message translates to:
+  /// **'Тёмная'**
+  String get themeDark;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In ru, this message translates to:
+  /// **'Светлая'**
+  String get themeLight;
+
+  /// No description provided for @onboardingStart.
+  ///
+  /// In ru, this message translates to:
+  /// **'Начать'**
+  String get onboardingStart;
+
+  /// No description provided for @onboardingSettingsHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Язык и тему можно поменять в настройках.'**
+  String get onboardingSettingsHint;
 }
 
 class _AppLocalizationsDelegate

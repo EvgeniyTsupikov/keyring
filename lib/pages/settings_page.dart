@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import '../l10n/app_localizations.dart';
+import '../services/app_prefs.dart';
 import '../services/database_helper.dart';
 
 class SettingsPage extends StatefulWidget {
@@ -15,7 +16,7 @@ class SettingsPage extends StatefulWidget {
 }
 
 class _SettingsPageState extends State<SettingsPage> {
-  bool _isDarkMode = false;
+  bool _isDarkMode = AppPrefs.defaultDark;
   String _currentLanguage = 'ru';
   Map<String, int> _statistics = {
     'credentials': 0,
@@ -35,8 +36,8 @@ class _SettingsPageState extends State<SettingsPage> {
   Future<void> _loadSettings() async {
     final prefs = await SharedPreferences.getInstance();
     setState(() {
-      _isDarkMode = prefs.getBool('isDarkTheme') ?? false;
-      _currentLanguage = prefs.getString('languageCode') ?? 'ru';
+      _isDarkMode = prefs.getBool(AppPrefs.darkThemeKey) ?? AppPrefs.defaultDark;
+      _currentLanguage = prefs.getString(AppPrefs.languageKey) ?? AppPrefs.defaultLanguage;
     });
   }
 
@@ -67,7 +68,7 @@ class _SettingsPageState extends State<SettingsPage> {
       _isDarkMode = value;
     });
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setBool('isDarkTheme', value);
+    await prefs.setBool(AppPrefs.darkThemeKey, value);
     widget.onThemeChanged?.call(value);
   }
 
@@ -76,7 +77,7 @@ class _SettingsPageState extends State<SettingsPage> {
       _currentLanguage = languageCode;
     });
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setString('languageCode', languageCode);
+    await prefs.setString(AppPrefs.languageKey, languageCode);
     final locale = Locale(languageCode);
     widget.onLanguageChanged?.call(locale);
   }
