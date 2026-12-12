@@ -25,8 +25,24 @@ MaterialApp
   тема; «Начать» сохраняет выбор и флаг `onboardingDone`.
 - `lib/services/app_prefs.dart` — ключи и значения по умолчанию для
   `SharedPreferences` (тема по умолчанию — тёмная).
-- `lib/widgets/app_lock_gate.dart` — `AppLockGate`: экран блокировки,
-  предупреждение «Телефон не защищён», повторная блокировка по таймеру.
+- `lib/widgets/app_lock_gate.dart` — `AppLockGate`: экран блокировки
+  (телефон или PIN-код), предупреждение «Телефон не защищён», повторная
+  блокировка по таймеру; при выключенной защите пропускает сразу.
+- `lib/services/security_settings.dart` — `SecuritySettings` (ChangeNotifier):
+  защита, способ входа, PIN (хеш, счётчики попыток и паузы) — в
+  `flutter_secure_storage`; «Разрешить скриншоты» — в `SharedPreferences`
+  (`flutter.allowScreenshots`, читает `MainActivity`).
+- `lib/services/pin_hasher.dart` — PBKDF2-HMAC-SHA256 (pointycastle), 120 000
+  итераций в отдельном изоляте.
+- `lib/widgets/security_scope.dart` — `SecurityScope` над навигатором.
+- `lib/widgets/pin_pad.dart` — своя цифровая клавиатура (над навигатором нет
+  Overlay для текстового поля).
+- `lib/pages/security_settings_page.dart`, `lib/pages/pin_pages.dart` —
+  «Безопасность», создание и проверка PIN-кода.
+- `lib/services/debug_log.dart`, `lib/pages/debug_log_page.dart` — журнал
+  отладки в памяти (500 записей) и его экран.
+- `lib/native/native_channel.dart` — `MethodChannel`
+  `com.example.keyring/native` (`setSecureScreen`).
 - `lib/widgets/storage_gate.dart` — `openStorageDefault()` и `StorageGate`:
   открытие базы, затем ключа; экран ошибки.
 - `lib/services/device_authenticator.dart` — `DeviceAuthenticator` (интерфейс,
@@ -39,7 +55,7 @@ MaterialApp
 - `lib/l10n/` — ARB-файлы (ru — шаблон, en) и сгенерированные классы.
 - `lib/pages/` — экраны списка, редактирования записи/папки, настроек.
 - `android/.../MainActivity.kt` — `FlutterFragmentActivity` (нужна
-  `local_auth`) + `FLAG_SECURE`.
+  `local_auth`); `FLAG_SECURE` по настройке до первого кадра и по каналу.
 - `android/app/src/main/res/xml/data_extraction_rules.xml` — запрет бэкапа и
   переноса данных (Android 12+).
 - `.github/workflows/ci.yml` — анализ, тесты, APK, пре-релиз `dev`.

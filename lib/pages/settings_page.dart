@@ -4,6 +4,8 @@ import 'package:package_info_plus/package_info_plus.dart';
 import '../l10n/app_localizations.dart';
 import '../services/app_prefs.dart';
 import '../services/database_helper.dart';
+import 'debug_log_page.dart';
+import 'security_settings_page.dart';
 
 class SettingsPage extends StatefulWidget {
   final ValueChanged<bool>? onThemeChanged;
@@ -165,6 +167,41 @@ class _SettingsPageState extends State<SettingsPage> {
           ),
           const Divider(),
           
+          // Безопасность
+          ListTile(
+            leading: const Icon(Icons.security),
+            title: Text(AppLocalizations.of(context).securityTitle),
+            subtitle: Text(AppLocalizations.of(context).securitySubtitle),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const SecuritySettingsPage()),
+            ),
+          ),
+          const Divider(),
+
+          // Для разработчика
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+            child: Text(
+              AppLocalizations.of(context).developerTitle,
+              style: Theme.of(context).textTheme.titleSmall,
+            ),
+          ),
+          ListTile(
+            leading: const Icon(Icons.bug_report_outlined),
+            title: Text(AppLocalizations.of(context).debugLogTitle),
+            subtitle: Text(AppLocalizations.of(context).debugLogSubtitle),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => DebugLogPage(header: 'Keyring $_appVersion'),
+              ),
+            ),
+          ),
+          const Divider(),
+
           // О приложении
           ListTile(
             leading: const Icon(Icons.info),

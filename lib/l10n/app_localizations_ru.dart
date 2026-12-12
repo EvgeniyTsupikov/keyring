@@ -83,4 +83,126 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get onboardingSettingsHint =>
       'Язык и тему можно поменять в настройках.';
+
+  @override
+  String get securityTitle => 'Безопасность';
+
+  @override
+  String get securitySubtitle => 'Защита входа, скриншоты';
+
+  @override
+  String get lockEnabledTitle => 'Защита входа';
+
+  @override
+  String get lockEnabledSubtitle =>
+      'Подтверждение личности при открытии приложения';
+
+  @override
+  String get lockDisabledWarning =>
+      'Без защиты пароли увидит любой, кто откроет приложение на вашем телефоне.';
+
+  @override
+  String get lockMethodTitle => 'Способ входа';
+
+  @override
+  String get lockMethodDevice => 'Блокировка экрана телефона';
+
+  @override
+  String get lockMethodDeviceSubtitle =>
+      'Отпечаток, лицо, PIN-код, пароль или графический ключ телефона';
+
+  @override
+  String get lockMethodPin => 'Отдельный PIN-код';
+
+  @override
+  String get lockMethodPinSubtitle => 'PIN-код только для Ключницы';
+
+  @override
+  String get changePin => 'Сменить PIN-код';
+
+  @override
+  String get pinForgotHint =>
+      'Если забудете PIN-код, войти можно через блокировку экрана телефона.';
+
+  @override
+  String get allowScreenshotsTitle => 'Разрешить скриншоты';
+
+  @override
+  String get allowScreenshotsSubtitle =>
+      'Если выключено, скриншоты и запись экрана запрещены, а в списке недавних приложений содержимое скрыто.';
+
+  @override
+  String get confirmIdentityReason =>
+      'Подтвердите, что это вы, чтобы изменить защиту';
+
+  @override
+  String get deviceLockMissing =>
+      'На телефоне не задана блокировка экрана. Задайте её в настройках телефона.';
+
+  @override
+  String get pinCreateTitle => 'Придумайте PIN-код';
+
+  @override
+  String get pinCreateHint => 'От 4 до 8 цифр';
+
+  @override
+  String get pinConfirmTitle => 'Повторите PIN-код';
+
+  @override
+  String get pinMismatch => 'PIN-коды не совпали. Попробуйте ещё раз.';
+
+  @override
+  String get pinSaved => 'PIN-код сохранён';
+
+  @override
+  String get pinEnterTitle => 'Введите PIN-код';
+
+  @override
+  String pinWrong(int count) {
+    return 'Неверный PIN-код. Осталось попыток: $count';
+  }
+
+  @override
+  String pinLockedOut(int seconds) {
+    return 'Слишком много попыток. Подождите $seconds с.';
+  }
+
+  @override
+  String get pinForgot => 'Забыли PIN-код?';
+
+  @override
+  String get pinForgotUnavailable =>
+      'Без блокировки экрана телефона войти без PIN-кода нельзя.';
+
+  @override
+  String get pinForgotReason =>
+      'Подтвердите, что это вы, чтобы войти без PIN-кода';
+
+  @override
+  String get pinDelete => 'Стереть цифру';
+
+  @override
+  String get pinSubmit => 'Готово';
+
+  @override
+  String get developerTitle => 'Для разработчика';
+
+  @override
+  String get debugLogTitle => 'Журнал отладки';
+
+  @override
+  String get debugLogSubtitle =>
+      'События и ошибки приложения — без паролей и записей';
+
+  @override
+  String get debugLogEmpty => 'Журнал пуст';
+
+  @override
+  String get debugLogCopy => 'Копировать';
+
+  @override
+  String get debugLogCopied => 'Журнал скопирован';
+
+  @override
+  String get debugLogClear => 'Очистить';
 }

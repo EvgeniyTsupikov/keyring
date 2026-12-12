@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:keyring/main.dart';
 import 'package:keyring/services/app_prefs.dart';
 import 'package:keyring/services/device_authenticator.dart';
+import 'package:keyring/services/security_settings.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -11,18 +12,19 @@ void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
   Widget app(FakeAuthenticator auth, {bool onboardingDone = false}) => MyApp(
-        initialDark: AppPrefs.defaultDark,
-        initialLocale: const Locale(AppPrefs.defaultLanguage),
-        onboardingDone: onboardingDone,
-        authenticator: auth,
-        openStorage: () async {},
-      );
+    initialDark: AppPrefs.defaultDark,
+    initialLocale: const Locale(AppPrefs.defaultLanguage),
+    onboardingDone: onboardingDone,
+    security: SecuritySettings(authenticator: auth),
+    openStorage: () async {},
+  );
 
   ThemeMode themeMode(WidgetTester tester) =>
       tester.widget<MaterialApp>(find.byType(MaterialApp)).themeMode!;
 
-  testWidgets('первый запуск: окно приветствия, тёмная тема, без проверки',
-      (tester) async {
+  testWidgets('первый запуск: окно приветствия, тёмная тема, без проверки', (
+    tester,
+  ) async {
     final auth = FakeAuthenticator([AuthOutcome.failed]);
     await tester.pumpWidget(app(auth));
     await tester.pumpAndSettle();
@@ -33,8 +35,9 @@ void main() {
     expect(auth.calls, 0);
   });
 
-  testWidgets('язык и тема меняются сразу и сохраняются по «Начать»',
-      (tester) async {
+  testWidgets('язык и тема меняются сразу и сохраняются по «Начать»', (
+    tester,
+  ) async {
     final auth = FakeAuthenticator([AuthOutcome.failed]);
     await tester.pumpWidget(app(auth));
     await tester.pumpAndSettle();

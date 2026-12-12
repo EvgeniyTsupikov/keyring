@@ -14,3 +14,13 @@ flutter test        # все тесты зелёные
 
 APK собирает CI (`.github/workflows/ci.yml`), артефакт `keyring-apk` и
 пре-релиз `dev`.
+
+## MethodChannel `com.example.keyring/native`
+
+Kotlin: `MainActivity.kt`. Dart: `lib/native/native_channel.dart`.
+
+| Метод | Аргументы | Ответ |
+|---|---|---|
+| `setSecureScreen` | `{secure: bool}` | `null` — включает/выключает `FLAG_SECURE` |
+
+Новый метод — сразу добавить в эту таблицу.

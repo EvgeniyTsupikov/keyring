@@ -25,5 +25,55 @@
   "themeDark": "Тёмная",
   "themeLight": "Светлая",
   "onboardingStart": "Начать",
-  "onboardingSettingsHint": "Язык и тему можно поменять в настройках."
+  "onboardingSettingsHint": "Язык и тему можно поменять в настройках.",
+  "securityTitle": "Безопасность",
+  "securitySubtitle": "Защита входа, скриншоты",
+  "lockEnabledTitle": "Защита входа",
+  "lockEnabledSubtitle": "Подтверждение личности при открытии приложения",
+  "lockDisabledWarning": "Без защиты пароли увидит любой, кто откроет приложение на вашем телефоне.",
+  "lockMethodTitle": "Способ входа",
+  "lockMethodDevice": "Блокировка экрана телефона",
+  "lockMethodDeviceSubtitle": "Отпечаток, лицо, PIN-код, пароль или графический ключ телефона",
+  "lockMethodPin": "Отдельный PIN-код",
+  "lockMethodPinSubtitle": "PIN-код только для Ключницы",
+  "changePin": "Сменить PIN-код",
+  "pinForgotHint": "Если забудете PIN-код, войти можно через блокировку экрана телефона.",
+  "allowScreenshotsTitle": "Разрешить скриншоты",
+  "allowScreenshotsSubtitle": "Если выключено, скриншоты и запись экрана запрещены, а в списке недавних приложений содержимое скрыто.",
+  "confirmIdentityReason": "Подтвердите, что это вы, чтобы изменить защиту",
+  "deviceLockMissing": "На телефоне не задана блокировка экрана. Задайте её в настройках телефона.",
+  "pinCreateTitle": "Придумайте PIN-код",
+  "pinCreateHint": "От 4 до 8 цифр",
+  "pinConfirmTitle": "Повторите PIN-код",
+  "pinMismatch": "PIN-коды не совпали. Попробуйте ещё раз.",
+  "pinSaved": "PIN-код сохранён",
+  "pinEnterTitle": "Введите PIN-код",
+  "pinWrong": "Неверный PIN-код. Осталось попыток: {count}",
+  "@pinWrong": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pinLockedOut": "Слишком много попыток. Подождите {seconds} с.",
+  "@pinLockedOut": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "pinForgot": "Забыли PIN-код?",
+  "pinForgotUnavailable": "Без блокировки экрана телефона войти без PIN-кода нельзя.",
+  "pinForgotReason": "Подтвердите, что это вы, чтобы войти без PIN-кода",
+  "pinDelete": "Стереть цифру",
+  "pinSubmit": "Готово",
+  "developerTitle": "Для разработчика",
+  "debugLogTitle": "Журнал отладки",
+  "debugLogSubtitle": "События и ошибки приложения — без паролей и записей",
+  "debugLogEmpty": "Журнал пуст",
+  "debugLogCopy": "Копировать",
+  "debugLogCopied": "Журнал скопирован",
+  "debugLogClear": "Очистить"
 }

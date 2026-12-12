@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../l10n/app_localizations.dart';
 import '../services/database_helper.dart';
+import '../services/debug_log.dart';
 import '../services/encryption_service.dart';
 
 /// Открывает хранилище и ключ шифрования.
@@ -9,9 +10,16 @@ import '../services/encryption_service.dart';
 /// Порядок важен: сначала база, чтобы знать, есть ли записи, — без ключа при
 /// существующих записях новый ключ создавать нельзя.
 Future<void> openStorageDefault() async {
-  final db = DatabaseHelper();
-  await db.init();
-  await EncryptionService().initialize(hasEncryptedData: db.hasCredentials);
+  final log = DebugLog.instance;
+  try {
+    final db = DatabaseHelper();
+    await db.init();
+    await EncryptionService().initialize(hasEncryptedData: db.hasCredentials);
+    log.add('Хранилище открыто');
+  } catch (e) {
+    log.error('Открытие хранилища', e);
+    rethrow;
+  }
 }
 
 /// Показывает [builder], когда хранилище открыто, а при ошибке — экран с

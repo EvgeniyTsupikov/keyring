@@ -1,15 +1,24 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:keyring/services/device_authenticator.dart';
+import 'package:keyring/services/security_settings.dart';
 import 'package:keyring/widgets/app_lock_gate.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:keyring/services/pin_hasher.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'test_app.dart';
 
 void main() {
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+    FlutterSecureStorage.setMockInitialValues({});
+  });
+
   Widget gate(FakeAuthenticator auth, {DateTime Function()? clock}) {
     return testApp(
       builder: (context, child) => AppLockGate(
-        authenticator: auth,
+        settings: SecuritySettings(authenticator: auth),
         clock: clock ?? DateTime.now,
         child: child,
       ),
@@ -44,8 +53,9 @@ void main() {
     expect(find.text('СЕКРЕТ'), findsOneWidget);
   });
 
-  testWidgets('без блокировки экрана — предупреждение, затем вход',
-      (tester) async {
+  testWidgets('без блокировки экрана — предупреждение, затем вход', (
+    tester,
+  ) async {
     final auth = FakeAuthenticator([AuthOutcome.notAvailable]);
     await tester.pumpWidget(gate(auth));
     await tester.pumpAndSettle();
@@ -60,16 +70,22 @@ void main() {
 
   testWidgets('до первой разблокировки содержимое не строится', (tester) async {
     var built = 0;
-    await tester.pumpWidget(testApp(
-      builder: (context, child) => AppLockGate(
-        authenticator: FakeAuthenticator([AuthOutcome.failed]),
-        child: child,
+    await tester.pumpWidget(
+      testApp(
+        builder: (context, child) => AppLockGate(
+          settings: SecuritySettings(
+            authenticator: FakeAuthenticator([AuthOutcome.failed]),
+          ),
+          child: child,
+        ),
+        home: Builder(
+          builder: (context) {
+            built++;
+            return const Text('СЕКРЕТ');
+          },
+        ),
       ),
-      home: Builder(builder: (context) {
-        built++;
-        return const Text('СЕКРЕТ');
-      }),
-    ));
+    );
     await tester.pumpAndSettle();
 
     expect(built, 0);
@@ -112,6 +128,83 @@ void main() {
       await background(tester, const Duration(seconds: 10));
 
       expect(auth.calls, 1);
+      expect(find.text('СЕКРЕТ'), findsOneWidget);
+    });
+  });
+
+  group('настройки защиты', () {
+    Widget gateWith(SecuritySettings settings) => testApp(
+      builder: (context, child) =>
+          AppLockGate(settings: settings, child: child),
+    );
+
+    SecuritySettings settings(List<AuthOutcome> outcomes) => SecuritySettings(
+      authenticator: FakeAuthenticator(outcomes),
+      pinHasher: const PinHasher(iterations: 1000),
+    );
+
+    Future<void> typePin(WidgetTester tester, String pin) async {
+      for (final d in pin.split('')) {
+        await tester.tap(find.text(d));
+        await tester.pump();
+      }
+      await tester.tap(find.bySemanticsLabel('Готово'));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('защита выключена — сразу содержимое, без проверки', (
+      tester,
+    ) async {
+      final s = settings([AuthOutcome.failed]);
+      await s.setLockEnabled(false);
+      await tester.pumpWidget(gateWith(s));
+      await tester.pumpAndSettle();
+
+      expect(find.text('СЕКРЕТ'), findsOneWidget);
+      expect((s.authenticator as FakeAuthenticator).calls, 0);
+    });
+
+    testWidgets('PIN-код: неверный — сообщение, верный — вход', (tester) async {
+      final s = settings([AuthOutcome.failed]);
+      await s.setPin('2580');
+      await tester.pumpWidget(gateWith(s));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Введите PIN-код'), findsOneWidget);
+      // Системное окно для PIN-кода не вызывается.
+      expect((s.authenticator as FakeAuthenticator).calls, 0);
+
+      await typePin(tester, '1111');
+      expect(find.textContaining('Неверный PIN-код'), findsOneWidget);
+      expect(find.text('СЕКРЕТ'), findsNothing);
+
+      await typePin(tester, '2580');
+      expect(find.text('СЕКРЕТ'), findsOneWidget);
+    });
+
+    testWidgets('«Забыли PIN-код?» — вход через блокировку телефона', (
+      tester,
+    ) async {
+      final s = settings([AuthOutcome.success]);
+      await s.setPin('2580');
+      await tester.pumpWidget(gateWith(s));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Забыли PIN-код?'));
+      await tester.pumpAndSettle();
+      expect(find.text('СЕКРЕТ'), findsOneWidget);
+    });
+
+    testWidgets('выключение защиты из настроек сразу открывает приложение', (
+      tester,
+    ) async {
+      final s = settings([AuthOutcome.failed]);
+      await tester.pumpWidget(gateWith(s));
+      await tester.pumpAndSettle();
+      expect(find.text('СЕКРЕТ'), findsNothing);
+
+      await s.setLockEnabled(false);
+      await tester.pumpAndSettle();
       expect(find.text('СЕКРЕТ'), findsOneWidget);
     });
   });

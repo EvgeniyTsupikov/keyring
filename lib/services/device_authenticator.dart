@@ -53,3 +53,20 @@ class LocalAuthDeviceAuthenticator implements DeviceAuthenticator {
     }
   }
 }
+
+/// Идёт системная проверка личности. Её окно уводит приложение в фон, и
+/// `AppLockGate` не должен считать это уходом из приложения.
+abstract final class AuthActivity {
+  static int _running = 0;
+
+  static bool get active => _running > 0;
+
+  static Future<T> run<T>(Future<T> Function() action) async {
+    _running++;
+    try {
+      return await action();
+    } finally {
+      _running--;
+    }
+  }
+}

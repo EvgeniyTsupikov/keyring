@@ -82,4 +82,124 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get onboardingSettingsHint =>
       'You can change the language and theme in Settings.';
+
+  @override
+  String get securityTitle => 'Security';
+
+  @override
+  String get securitySubtitle => 'App lock, screenshots';
+
+  @override
+  String get lockEnabledTitle => 'App lock';
+
+  @override
+  String get lockEnabledSubtitle => 'Confirm it\'s you when opening the app';
+
+  @override
+  String get lockDisabledWarning =>
+      'Without app lock, anyone who opens the app on your phone will see your passwords.';
+
+  @override
+  String get lockMethodTitle => 'Unlock method';
+
+  @override
+  String get lockMethodDevice => 'Phone screen lock';
+
+  @override
+  String get lockMethodDeviceSubtitle =>
+      'Your phone\'s fingerprint, face, PIN, password or pattern';
+
+  @override
+  String get lockMethodPin => 'Separate PIN';
+
+  @override
+  String get lockMethodPinSubtitle => 'A PIN just for Keyring';
+
+  @override
+  String get changePin => 'Change PIN';
+
+  @override
+  String get pinForgotHint =>
+      'If you forget the PIN, you can unlock with your phone\'s screen lock.';
+
+  @override
+  String get allowScreenshotsTitle => 'Allow screenshots';
+
+  @override
+  String get allowScreenshotsSubtitle =>
+      'When off, screenshots and screen recording are blocked and the app\'s content is hidden in recent apps.';
+
+  @override
+  String get confirmIdentityReason =>
+      'Confirm it\'s you to change security settings';
+
+  @override
+  String get deviceLockMissing =>
+      'No screen lock is set on this phone. Set one in the phone settings.';
+
+  @override
+  String get pinCreateTitle => 'Create a PIN';
+
+  @override
+  String get pinCreateHint => '4 to 8 digits';
+
+  @override
+  String get pinConfirmTitle => 'Repeat the PIN';
+
+  @override
+  String get pinMismatch => 'The PINs don\'t match. Try again.';
+
+  @override
+  String get pinSaved => 'PIN saved';
+
+  @override
+  String get pinEnterTitle => 'Enter your PIN';
+
+  @override
+  String pinWrong(int count) {
+    return 'Wrong PIN. Attempts left: $count';
+  }
+
+  @override
+  String pinLockedOut(int seconds) {
+    return 'Too many attempts. Wait $seconds s.';
+  }
+
+  @override
+  String get pinForgot => 'Forgot PIN?';
+
+  @override
+  String get pinForgotUnavailable =>
+      'Without a phone screen lock you can\'t unlock without the PIN.';
+
+  @override
+  String get pinForgotReason => 'Confirm it\'s you to unlock without the PIN';
+
+  @override
+  String get pinDelete => 'Delete digit';
+
+  @override
+  String get pinSubmit => 'Done';
+
+  @override
+  String get developerTitle => 'For developers';
+
+  @override
+  String get debugLogTitle => 'Debug log';
+
+  @override
+  String get debugLogSubtitle =>
+      'App events and errors — no passwords or entries';
+
+  @override
+  String get debugLogEmpty => 'The log is empty';
+
+  @override
+  String get debugLogCopy => 'Copy';
+
+  @override
+  String get debugLogCopied => 'Log copied';
+
+  @override
+  String get debugLogClear => 'Clear';
 }

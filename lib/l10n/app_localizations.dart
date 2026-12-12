@@ -232,6 +232,222 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Язык и тему можно поменять в настройках.'**
   String get onboardingSettingsHint;
+
+  /// No description provided for @securityTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Безопасность'**
+  String get securityTitle;
+
+  /// No description provided for @securitySubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Защита входа, скриншоты'**
+  String get securitySubtitle;
+
+  /// No description provided for @lockEnabledTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Защита входа'**
+  String get lockEnabledTitle;
+
+  /// No description provided for @lockEnabledSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Подтверждение личности при открытии приложения'**
+  String get lockEnabledSubtitle;
+
+  /// No description provided for @lockDisabledWarning.
+  ///
+  /// In ru, this message translates to:
+  /// **'Без защиты пароли увидит любой, кто откроет приложение на вашем телефоне.'**
+  String get lockDisabledWarning;
+
+  /// No description provided for @lockMethodTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Способ входа'**
+  String get lockMethodTitle;
+
+  /// No description provided for @lockMethodDevice.
+  ///
+  /// In ru, this message translates to:
+  /// **'Блокировка экрана телефона'**
+  String get lockMethodDevice;
+
+  /// No description provided for @lockMethodDeviceSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отпечаток, лицо, PIN-код, пароль или графический ключ телефона'**
+  String get lockMethodDeviceSubtitle;
+
+  /// No description provided for @lockMethodPin.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отдельный PIN-код'**
+  String get lockMethodPin;
+
+  /// No description provided for @lockMethodPinSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'PIN-код только для Ключницы'**
+  String get lockMethodPinSubtitle;
+
+  /// No description provided for @changePin.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сменить PIN-код'**
+  String get changePin;
+
+  /// No description provided for @pinForgotHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Если забудете PIN-код, войти можно через блокировку экрана телефона.'**
+  String get pinForgotHint;
+
+  /// No description provided for @allowScreenshotsTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Разрешить скриншоты'**
+  String get allowScreenshotsTitle;
+
+  /// No description provided for @allowScreenshotsSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Если выключено, скриншоты и запись экрана запрещены, а в списке недавних приложений содержимое скрыто.'**
+  String get allowScreenshotsSubtitle;
+
+  /// No description provided for @confirmIdentityReason.
+  ///
+  /// In ru, this message translates to:
+  /// **'Подтвердите, что это вы, чтобы изменить защиту'**
+  String get confirmIdentityReason;
+
+  /// No description provided for @deviceLockMissing.
+  ///
+  /// In ru, this message translates to:
+  /// **'На телефоне не задана блокировка экрана. Задайте её в настройках телефона.'**
+  String get deviceLockMissing;
+
+  /// No description provided for @pinCreateTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Придумайте PIN-код'**
+  String get pinCreateTitle;
+
+  /// No description provided for @pinCreateHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'От 4 до 8 цифр'**
+  String get pinCreateHint;
+
+  /// No description provided for @pinConfirmTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Повторите PIN-код'**
+  String get pinConfirmTitle;
+
+  /// No description provided for @pinMismatch.
+  ///
+  /// In ru, this message translates to:
+  /// **'PIN-коды не совпали. Попробуйте ещё раз.'**
+  String get pinMismatch;
+
+  /// No description provided for @pinSaved.
+  ///
+  /// In ru, this message translates to:
+  /// **'PIN-код сохранён'**
+  String get pinSaved;
+
+  /// No description provided for @pinEnterTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Введите PIN-код'**
+  String get pinEnterTitle;
+
+  /// No description provided for @pinWrong.
+  ///
+  /// In ru, this message translates to:
+  /// **'Неверный PIN-код. Осталось попыток: {count}'**
+  String pinWrong(int count);
+
+  /// No description provided for @pinLockedOut.
+  ///
+  /// In ru, this message translates to:
+  /// **'Слишком много попыток. Подождите {seconds} с.'**
+  String pinLockedOut(int seconds);
+
+  /// No description provided for @pinForgot.
+  ///
+  /// In ru, this message translates to:
+  /// **'Забыли PIN-код?'**
+  String get pinForgot;
+
+  /// No description provided for @pinForgotUnavailable.
+  ///
+  /// In ru, this message translates to:
+  /// **'Без блокировки экрана телефона войти без PIN-кода нельзя.'**
+  String get pinForgotUnavailable;
+
+  /// No description provided for @pinForgotReason.
+  ///
+  /// In ru, this message translates to:
+  /// **'Подтвердите, что это вы, чтобы войти без PIN-кода'**
+  String get pinForgotReason;
+
+  /// No description provided for @pinDelete.
+  ///
+  /// In ru, this message translates to:
+  /// **'Стереть цифру'**
+  String get pinDelete;
+
+  /// No description provided for @pinSubmit.
+  ///
+  /// In ru, this message translates to:
+  /// **'Готово'**
+  String get pinSubmit;
+
+  /// No description provided for @developerTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Для разработчика'**
+  String get developerTitle;
+
+  /// No description provided for @debugLogTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Журнал отладки'**
+  String get debugLogTitle;
+
+  /// No description provided for @debugLogSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'События и ошибки приложения — без паролей и записей'**
+  String get debugLogSubtitle;
+
+  /// No description provided for @debugLogEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'Журнал пуст'**
+  String get debugLogEmpty;
+
+  /// No description provided for @debugLogCopy.
+  ///
+  /// In ru, this message translates to:
+  /// **'Копировать'**
+  String get debugLogCopy;
+
+  /// No description provided for @debugLogCopied.
+  ///
+  /// In ru, this message translates to:
+  /// **'Журнал скопирован'**
+  String get debugLogCopied;
+
+  /// No description provided for @debugLogClear.
+  ///
+  /// In ru, this message translates to:
+  /// **'Очистить'**
+  String get debugLogClear;
 }
 
 class _AppLocalizationsDelegate

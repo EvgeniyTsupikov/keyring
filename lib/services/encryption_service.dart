@@ -2,6 +2,8 @@ import 'package:encrypt/encrypt.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'debug_log.dart';
+
 /// Ключа шифрования нет, а зашифрованные записи есть.
 ///
 /// Новый ключ в этом случае не создаётся: иначе старые записи стали бы
@@ -63,12 +65,15 @@ class EncryptionService {
       }
       await prefs.remove(_keyStorageKey);
       keyBase64 = legacyKey;
+      DebugLog.instance.add('Ключ шифрования перенесён в защищённое хранилище');
     } else {
       if (hasEncryptedData) {
+        DebugLog.instance.add('Ключа шифрования нет, а записи есть');
         throw EncryptionKeyMissingException();
       }
       keyBase64 = Key.fromSecureRandom(32).base64;
       await _secureStorage.write(key: _keyStorageKey, value: keyBase64);
+      DebugLog.instance.add('Создан новый ключ шифрования');
     }
 
     _key = Key.fromBase64(keyBase64);
