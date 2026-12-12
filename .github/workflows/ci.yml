@@ -23,10 +23,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-java@v4
+      # cache: gradle — зависимости Gradle берутся из кэша, а не с Maven
+      # Central: он ограничивает частоту запросов (HTTP 429).
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "17"
+          cache: gradle
 
       - uses: subosito/flutter-action@v2
         with:
