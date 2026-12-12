@@ -1,0 +1,18 @@
+{
+  "@@locale": "en",
+  "appTitle": "Keyring",
+  "lockTitle": "Keyring is locked",
+  "lockReason": "Confirm it's you to open Keyring",
+  "unlockButton": "Unlock",
+  "unlockFailed": "Couldn't verify it's you. Please try again.",
+  "noDeviceLockTitle": "This device is not protected",
+  "noDeviceLockBody": "No screen lock (PIN, pattern, password or fingerprint) is set on this device, so Keyring can't be locked: anyone holding the phone will see your passwords. Set a screen lock in the device settings.",
+  "continueUnprotected": "Continue without protection",
+  "storageOpenErrorTitle": "Couldn't open the storage",
+  "storageOpenErrorBody": "Nothing was changed or deleted. Try again or restart the app.",
+  "keyMissingTitle": "Encryption key unavailable",
+  "keyMissingBody": "There are saved entries, but the key to decrypt them is missing. No new key was created, so the entries are not lost. This can happen after moving data to another phone or resetting the screen lock.",
+  "retryButton": "Try again",
+  "aboutAuthor": "Author: Evgeniy Tsupikov",
+  "aboutLicense": "Free software: GNU GPL v3 license; author attribution must be preserved. Source code: github.com/EvgeniyTsupikov/keyring"
+}

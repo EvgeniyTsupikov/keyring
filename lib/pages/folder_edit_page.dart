@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../models/folder.dart';
 import '../services/database_helper.dart';
 
@@ -52,7 +52,7 @@ class _FolderEditPageState extends State<FolderEditPage> {
         // Обновление существующей папки
         folder = widget.folder!.copyWith(
           name: _nameController.text.trim(),
-          color: '#${_selectedColor.value.toRadixString(16).padLeft(8, '0')}',
+          color: '#${_selectedColor.toARGB32().toRadixString(16).padLeft(8, '0')}',
           updatedAt: now,
         );
         await _dbHelper.updateFolder(folder);
@@ -60,7 +60,7 @@ class _FolderEditPageState extends State<FolderEditPage> {
         // Создание новой папки
         folder = Folder(
           name: _nameController.text.trim(),
-          color: '#${_selectedColor.value.toRadixString(16).padLeft(8, '0')}',
+          color: '#${_selectedColor.toARGB32().toRadixString(16).padLeft(8, '0')}',
           createdAt: now,
           updatedAt: now,
         );

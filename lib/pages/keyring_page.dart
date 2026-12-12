@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import '../models/credential.dart';
 import '../models/folder.dart';
@@ -142,6 +142,7 @@ class _KeyRingPageState extends State<KeyRingPage> {
       ),
     );
 
+    if (!mounted) return;
     if (result == 'folder') {
       final folderResult = await Navigator.push(
         context,

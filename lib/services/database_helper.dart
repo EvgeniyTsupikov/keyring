@@ -4,6 +4,17 @@ import '../models/credential.dart';
 import '../models/folder.dart';
 import 'encryption_service.dart';
 
+/// Хранилище не открылось. Файлы данных при этом не тронуты.
+class StorageOpenException implements Exception {
+  StorageOpenException(this.cause);
+
+  /// Исходная ошибка Hive.
+  final Object cause;
+
+  @override
+  String toString() => 'StorageOpenException: $cause';
+}
+
 class DatabaseHelper {
   static final Random _random = Random();
   static final DatabaseHelper _instance = DatabaseHelper._internal();
@@ -17,35 +28,26 @@ class DatabaseHelper {
   Box? _foldersBox;
   final EncryptionService _encryptionService = EncryptionService();
 
+  /// Открывает хранилища записей и папок.
+  ///
+  /// Если открыть не удалось, бросает [StorageOpenException] и ничего не
+  /// удаляет: ошибка может быть временной, а удаление — безвозвратно.
   Future<void> init() async {
     try {
       // Если Box уже открыт, не открываем снова
       if (_credentialsBox == null || !_credentialsBox!.isOpen) {
         _credentialsBox = await Hive.openBox(_credentialsBoxName);
-        // Убеждаемся, что Box готов к работе
-        await _credentialsBox!.flush();
       }
       if (_foldersBox == null || !_foldersBox!.isOpen) {
         _foldersBox = await Hive.openBox(_foldersBoxName);
-        // Убеждаемся, что Box готов к работе
-        await _foldersBox!.flush();
       }
     } catch (e) {
-      // Если не удалось открыть, пробуем удалить и создать заново
-      try {
-        await Hive.deleteBoxFromDisk(_credentialsBoxName);
-      } catch (_) {}
-      try {
-        await Hive.deleteBoxFromDisk(_foldersBoxName);
-      } catch (_) {}
-      
-      _credentialsBox = await Hive.openBox(_credentialsBoxName);
-      _foldersBox = await Hive.openBox(_foldersBoxName);
-      // Убеждаемся, что Box готов к работе
-      await _credentialsBox!.flush();
-      await _foldersBox!.flush();
+      throw StorageOpenException(e);
     }
   }
+
+  /// Есть ли сохранённые учётные записи. Вызывать после [init].
+  bool get hasCredentials => _credentialsBox?.isNotEmpty ?? false;
 
   // ========== Методы для работы с учетными записями ==========
 

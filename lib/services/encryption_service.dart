@@ -1,6 +1,21 @@
 import 'package:encrypt/encrypt.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+/// Ключа шифрования нет, а зашифрованные записи есть.
+///
+/// Новый ключ в этом случае не создаётся: иначе старые записи стали бы
+/// нечитаемыми навсегда.
+class EncryptionKeyMissingException implements Exception {
+  @override
+  String toString() => 'EncryptionKeyMissingException';
+}
+
+/// Шифрование паролей ключом AES-256.
+///
+/// Ключ хранится в защищённом хранилище платформы (на Android — под защитой
+/// Android Keystore). До версии 1.1.0 ключ лежал открытым текстом в
+/// `SharedPreferences`; [initialize] переносит его оттуда и стирает старую копию.
 class EncryptionService {
   static final EncryptionService _instance = EncryptionService._internal();
   factory EncryptionService() => _instance;
@@ -10,31 +25,59 @@ class EncryptionService {
   static const String _ivStorageKey = 'encryption_key_iv';
   static const String _cipherV2Prefix = 'v2:';
 
+  final FlutterSecureStorage _secureStorage = const FlutterSecureStorage();
+
   Key? _key;
   IV? _legacyIv;
 
-  /// Инициализация ключа шифрования
-  Future<void> initialize() async {
+  /// Загружает ключ шифрования.
+  ///
+  /// [hasEncryptedData] — есть ли уже сохранённые записи. Если ключа нет нигде,
+  /// а записи есть, бросает [EncryptionKeyMissingException] вместо того,
+  /// чтобы создать новый ключ. Ошибки чтения защищённого хранилища
+  /// пробрасываются как есть — по той же причине.
+  Future<void> initialize({bool hasEncryptedData = false}) async {
+    _key = null;
+    _legacyIv = null;
+
     final prefs = await SharedPreferences.getInstance();
-    String? storedKey = prefs.getString(_keyStorageKey);
-    final storedIv = prefs.getString(_ivStorageKey);
-    
-    if (storedKey != null) {
-      // Используем существующий ключ
-      _key = Key.fromBase64(storedKey);
+    final secureKey = await _secureStorage.read(key: _keyStorageKey);
+    final legacyKey = prefs.getString(_keyStorageKey);
+
+    final String keyBase64;
+    if (secureKey != null) {
+      keyBase64 = secureKey;
+      // Открытая копия осталась после прерванного переноса — стираем.
+      // Если копия другая, не трогаем её: удалять чужой ключ автоматически
+      // нельзя, это может быть последняя копия.
+      if (legacyKey == secureKey) {
+        await prefs.remove(_keyStorageKey);
+      }
+    } else if (legacyKey != null) {
+      // Перенос ключа из SharedPreferences: сначала записываем и проверяем
+      // новую копию, только потом стираем старую.
+      await _secureStorage.write(key: _keyStorageKey, value: legacyKey);
+      final stored = await _secureStorage.read(key: _keyStorageKey);
+      if (stored != legacyKey) {
+        throw StateError('Encryption key migration failed');
+      }
+      await prefs.remove(_keyStorageKey);
+      keyBase64 = legacyKey;
     } else {
-      // Генерируем новый ключ
-      _key = Key.fromSecureRandom(32);
-      await prefs.setString(_keyStorageKey, _key!.base64);
+      if (hasEncryptedData) {
+        throw EncryptionKeyMissingException();
+      }
+      keyBase64 = Key.fromSecureRandom(32).base64;
+      await _secureStorage.write(key: _keyStorageKey, value: keyBase64);
     }
 
+    _key = Key.fromBase64(keyBase64);
+
+    // Общий IV нужен только для расшифровки записей старого формата (без
+    // префикса v2:). IV не секретен; новые записи используют случайный IV.
+    final storedIv = prefs.getString(_ivStorageKey);
     if (storedIv != null) {
-      // Используем существующий IV
       _legacyIv = IV.fromBase64(storedIv);
-    } else {
-      // Генерируем новый IV
-      _legacyIv = IV.fromSecureRandom(16);
-      await prefs.setString(_ivStorageKey, _legacyIv!.base64);
     }
   }
 
@@ -83,4 +126,3 @@ class EncryptionService {
   /// Проверка инициализации
   bool get isInitialized => _key != null;
 }
-

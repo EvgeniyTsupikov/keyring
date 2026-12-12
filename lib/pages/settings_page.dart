@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import '../l10n/app_localizations.dart';
 import '../services/database_helper.dart';
 
 class SettingsPage extends StatefulWidget {
@@ -21,7 +22,7 @@ class _SettingsPageState extends State<SettingsPage> {
     'folders': 0,
     'sites': 0,
   };
-  String _appVersion = '1.0.0';
+  String _appVersion = '1.1.0';
 
   @override
   void initState() {
@@ -56,7 +57,7 @@ class _SettingsPageState extends State<SettingsPage> {
     } catch (e) {
       // Если не удалось получить версию, используем версию из pubspec.yaml
       setState(() {
-        _appVersion = '1.0.0';
+        _appVersion = '1.1.0';
       });
     }
   }
@@ -180,6 +181,11 @@ class _SettingsPageState extends State<SettingsPage> {
                   Text(isRussian 
                       ? 'Приложение для безопасного хранения логинов и паролей.'
                       : 'Application for secure storage of usernames and passwords.'),
+                  // Указание авторства и лицензии обязательно (GPL-3.0, п. 7(b)).
+                  const SizedBox(height: 12),
+                  Text(AppLocalizations.of(context).aboutAuthor),
+                  const SizedBox(height: 8),
+                  Text(AppLocalizations.of(context).aboutLicense),
                 ],
               );
             },

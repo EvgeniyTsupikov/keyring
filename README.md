@@ -1,26 +1,53 @@
-# keyring
+# Ключница (Keyring)
 
-A new Flutter project.
+Приложение для локального хранения логинов и паролей на Flutter. Данные не
+покидают устройство: ни сервера, ни синхронизации.
 
-## Getting Started
+## Возможности
 
-This project is a starting point for a Flutter application.
+- Учётные записи: название, логин, пароль, сайт, заметки, свои поля.
+- Папки с цветами, поиск, копирование в буфер обмена.
+- Светлая и тёмная тема; русский и английский интерфейс.
 
-A few resources to get you started if this is your first Flutter project:
+## Безопасность
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+- Пароли шифруются AES-256; у каждой записи свой случайный IV.
+- Ключ шифрования хранится в защищённом хранилище платформы (на Android —
+  под защитой Android Keystore), а не открытым текстом.
+- Вход — по отпечатку, лицу, PIN-коду или графическому ключу телефона.
+  Через 30 секунд в фоне приложение снова запирается.
+- Скриншоты и запись экрана запрещены (`FLAG_SECURE`), превью в списке
+  недавних приложений скрыто.
+- Резервное копирование Android выключено: ключ из Keystore не переносится,
+  и копия без него была бы нечитаемой.
+- Если хранилище не открылось, данные не удаляются — показывается экран с
+  кнопкой «Повторить».
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+**Важно:** на телефоне должна быть задана блокировка экрана. Без неё приложение
+запереть нечем, о чём оно предупреждает при входе.
 
-## Tests
-
-Run all unit tests with:
+## Сборка и проверка
 
 ```bash
-./test_all.sh
+flutter pub get
+flutter analyze     # без замечаний
+flutter test        # или ./test_all.sh
+flutter build apk --release
 ```
 
-If Flutter is not installed, the script exits with a clear error.
+CI (`.github/workflows/ci.yml`) на каждый пуш прогоняет анализ и тесты и
+собирает APK. Сборка из `main` и `claude/**` публикуется в пре-релиз
+[dev](https://github.com/EvgeniyTsupikov/keyring/releases/tag/dev).
+
+Без секретов подписи (`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`,
+`ANDROID_KEY_PASSWORD`) APK подписывается случайным debug-ключом и не
+устанавливается поверх предыдущей версии.
+
+## Лицензия
+
+[GNU GPL v3](LICENSE) с дополнительным условием о сохранении указания авторства
+(раздел 7(b)) — см. [NOTICE.md](NOTICE.md). Использовать, изменять и
+распространять можно, если исходный код остаётся открытым под той же
+лицензией, а автор указан.
+
+© 2026 Evgeniy Tsupikov
