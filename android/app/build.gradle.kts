@@ -14,6 +14,11 @@ if (keystorePropertiesFile.exists()) {
     keystorePropertiesFile.inputStream().use { keystoreProperties.load(it) }
 }
 
+// Тестовая сборка (переменная окружения KEYRING_TEST_BUILD=true): другой
+// applicationId и название — ставится рядом с основной Ключницей, со своими
+// отдельными данными, и не трогает её.
+val isTestBuild = providers.environmentVariable("KEYRING_TEST_BUILD").orNull == "true"
+
 android {
     namespace = "com.example.keyring"
     compileSdk = flutter.compileSdkVersion
@@ -26,7 +31,8 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.example.keyring"
+        applicationId = if (isTestBuild) "com.example.keyring.test" else "com.example.keyring"
+        manifestPlaceholders["appLabel"] = if (isTestBuild) "keyring (тест)" else "keyring"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

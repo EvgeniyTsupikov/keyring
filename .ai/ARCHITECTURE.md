@@ -38,6 +38,9 @@ MaterialApp
 - `android/app/src/main/res/xml/data_extraction_rules.xml` — запрет бэкапа и
   переноса данных (Android 12+).
 - `.github/workflows/ci.yml` — анализ, тесты, APK, пре-релиз `dev`.
+- Тестовая сборка: `KEYRING_TEST_BUILD=true` → `applicationId`
+  `com.example.keyring.test`, название «keyring (тест)» (`android/app/build.gradle.kts`,
+  плейсхолдер `appLabel` в манифесте). Ставится рядом с основной.
 
 ## Подводные камни
 

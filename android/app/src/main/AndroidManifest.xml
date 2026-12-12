@@ -5,7 +5,7 @@
     <!-- Резервное копирование выключено: без ключа из Android Keystore копия
          бесполезна, а flutter_secure_storage после восстановления ломается. -->
     <application
-        android:label="keyring"
+        android:label="${appLabel}"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
         android:allowBackup="false"

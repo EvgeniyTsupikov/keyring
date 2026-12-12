@@ -1,5 +1,10 @@
 # Журнал работы AI
 
+## 2026-12-13 00:15 CET — Claude: тестовая версия рядом с основной
+
+- `KEYRING_TEST_BUILD=true` даёт отдельное приложение `com.example.keyring.test`
+  «keyring (тест)»; CI собирает его вторым и публикует `keyring-test.apk` в `dev`.
+
 ## 2026-12-13 00:01 CET — Claude: CI и версии Android-сборки
 
 - CI: кэш Gradle и зеркало Maven Central от Google (init-скрипт) — Maven Central

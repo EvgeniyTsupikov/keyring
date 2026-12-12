@@ -3,6 +3,8 @@ name: CI
 # Каждый пуш и PR: зависимости, анализ, тесты, сборка APK.
 # Пуш в main или claude/** ещё и публикует APK в пре-релиз «dev»:
 # https://github.com/EvgeniyTsupikov/keyring/releases/download/dev/keyring-dev.apk
+# и тестовую версию рядом с основной:
+# https://github.com/EvgeniyTsupikov/keyring/releases/download/dev/keyring-test.apk
 # Кроме того, APK есть в Actions → запуск → Artifacts → keyring-apk.
 on:
   push:
@@ -100,6 +102,15 @@ jobs:
           mkdir -p dist
           cp build/app/outputs/flutter-apk/app-release.apk "dist/keyring-${GITHUB_SHA::7}.apk"
 
+      # Тестовая версия: отдельное приложение «keyring (тест)», ставится рядом
+      # с основной и не трогает её данные.
+      - name: Собрать тестовую версию
+        env:
+          KEYRING_TEST_BUILD: "true"
+        run: |
+          flutter build apk --release
+          cp build/app/outputs/flutter-apk/app-release.apk "dist/keyring-test-${GITHUB_SHA::7}.apk"
+
       - uses: actions/upload-artifact@v4
         with:
           name: keyring-apk
@@ -112,12 +123,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cp dist/keyring-${GITHUB_SHA::7}.apk dist/keyring-dev.apk
+          cp dist/keyring-test-${GITHUB_SHA::7}.apk dist/keyring-test.apk
           notes="Сборка из ветки \`${GITHUB_REF_NAME}\`, коммит ${GITHUB_SHA::7} ($(date -u '+%Y-%m-%d %H:%M UTC')).
 
-          Скачать: keyring-dev.apk ниже. Если в репозитории не заданы секреты подписи, перед установкой удалите предыдущую версию."
+          keyring-dev.apk — основная версия (обновляет Ключницу с той же подписью).
+          keyring-test.apk — тестовая «keyring (тест)»: ставится рядом с основной, данные у неё свои."
           # Пересоздаём релиз и тег на текущем коммите — ссылка на файл остаётся той же.
           gh release delete dev --yes --cleanup-tag 2>/dev/null || true
-          gh release create dev dist/keyring-dev.apk \
+          gh release create dev dist/keyring-dev.apk dist/keyring-test.apk \
             --target "$GITHUB_SHA" \
             --title "Keyring dev (${GITHUB_SHA::7})" \
             --notes "$notes" \
