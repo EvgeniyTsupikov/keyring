@@ -73,13 +73,18 @@ jobs:
         run: |
           mkdir -p ~/.gradle/init.d
           cat > ~/.gradle/init.d/maven-mirror.gradle <<'GRADLE'
+          import org.gradle.api.initialization.resolve.RepositoriesMode
           def mirror = 'https://maven-central.storage-download.googleapis.com/maven2/'
+          // Репозитории из settings: добавляются до самого settings-скрипта — первыми.
           beforeSettings { settings ->
             settings.pluginManagement.repositories { maven { url mirror } }
+            settings.dependencyResolutionManagement.repositories { maven { url mirror } }
           }
-          allprojects {
-            buildscript.repositories { maven { url mirror } }
-            repositories { maven { url mirror } }
+          // Репозитории проектов — только там, где settings их разрешают.
+          settingsEvaluated { settings ->
+            if (settings.dependencyResolutionManagement.repositoriesMode.get() == RepositoriesMode.PREFER_PROJECT) {
+              settings.gradle.allprojects { p -> p.repositories { maven { url mirror } } }
+            }
           }
           GRADLE
 
