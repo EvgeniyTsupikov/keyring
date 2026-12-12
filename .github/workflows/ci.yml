@@ -1,7 +1,7 @@
 name: CI
 
 # Каждый пуш и PR: зависимости, анализ, тесты, сборка APK.
-# Пуш в main или claude/** ещё и публикует APK в пре-релиз «dev»:
+# Пуш в main, beta или claude/** ещё и публикует APK в пре-релиз «dev»:
 # https://github.com/EvgeniyTsupikov/keyring/releases/download/dev/keyring-dev.apk
 # и тестовую версию рядом с основной:
 # https://github.com/EvgeniyTsupikov/keyring/releases/download/dev/keyring-test.apk
@@ -118,7 +118,7 @@ jobs:
           retention-days: 14
 
       - name: Опубликовать в пре-релиз «dev»
-        if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/claude/'))
+        if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/beta' || startsWith(github.ref, 'refs/heads/claude/'))
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

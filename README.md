@@ -36,7 +36,7 @@ flutter build apk --release
 ```
 
 CI (`.github/workflows/ci.yml`) на каждый пуш прогоняет анализ и тесты и
-собирает APK. Сборка из `main` и `claude/**` публикуется в пре-релиз
+собирает APK. Сборка из `main`, `beta` и `claude/**` публикуется в пре-релиз
 [dev](https://github.com/EvgeniyTsupikov/keyring/releases/tag/dev):
 
 - `keyring-dev.apk` — основная версия;
@@ -47,6 +47,11 @@ CI (`.github/workflows/ci.yml`) на каждый пуш прогоняет ан
 Без секретов подписи (`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`,
 `ANDROID_KEY_PASSWORD`) APK подписывается случайным debug-ключом и не
 устанавливается поверх предыдущей версии.
+
+## Ветки
+
+- `main` — стабильная версия.
+- `beta` — тестовая: сюда приходят PR; в `main` — после проверки на телефоне.
 
 ## Лицензия
 
