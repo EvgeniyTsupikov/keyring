@@ -66,6 +66,23 @@ jobs:
             echo "keyPassword=$KEY_PASSWORD"
           } > android/key.properties
 
+      # Зеркало Maven Central от Google — первым, сам Maven Central — запасным:
+      # с раннеров GitHub он временами отвечает 429 Too Many Requests.
+      # Init-скрипт действует и на сборку Gradle-плагина Flutter из SDK.
+      - name: Зеркало Maven Central для Gradle
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cat > ~/.gradle/init.d/maven-mirror.gradle <<'GRADLE'
+          def mirror = 'https://maven-central.storage-download.googleapis.com/maven2/'
+          beforeSettings { settings ->
+            settings.pluginManagement.repositories { maven { url mirror } }
+          }
+          allprojects {
+            buildscript.repositories { maven { url mirror } }
+            repositories { maven { url mirror } }
+          }
+          GRADLE
+
       - run: flutter build apk --release
 
       - name: Переименовать APK
