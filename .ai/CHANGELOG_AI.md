@@ -1,5 +1,12 @@
 # Журнал работы AI
 
+## 2026-12-13 00:05 CET — Claude: CI и версии Android-сборки
+
+- CI: кэш Gradle и зеркало Maven Central от Google (init-скрипт) — Maven Central
+  отвечал раннерам GitHub 429 Too Many Requests.
+- Gradle 8.12 → 9.5.0, AGP 8.9.1 → 9.3.1, Kotlin 2.1.0 → 2.4.20, Java 11 → 17:
+  Flutter 3.50 требует Gradle ≥ 9.3.1. Версии — как в Purpose.
+
 ## 2026-12-12 22:19 CET — Claude: безопасность хранения, блокировка, лицензия (v1.1.0)
 
 - Ключ шифрования перенесён в `flutter_secure_storage` с автоматической
