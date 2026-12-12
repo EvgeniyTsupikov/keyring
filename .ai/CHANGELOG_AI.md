@@ -1,6 +1,6 @@
 # Журнал работы AI
 
-## 2026-12-13 00:05 CET — Claude: CI и версии Android-сборки
+## 2026-12-13 00:01 CET — Claude: CI и версии Android-сборки
 
 - CI: кэш Gradle и зеркало Maven Central от Google (init-скрипт) — Maven Central
   отвечал раннерам GitHub 429 Too Many Requests.
