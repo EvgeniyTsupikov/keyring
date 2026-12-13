@@ -19,6 +19,7 @@ class FakeFiles implements BackupFiles {
   String? savedName;
   Uint8List? shared;
   Uint8List? toPick;
+  Object? pickError;
 
   @override
   Future<bool> save(String fileName, Uint8List bytes) async {
@@ -37,7 +38,10 @@ class FakeFiles implements BackupFiles {
   }
 
   @override
-  Future<Uint8List?> pick() async => toPick;
+  Future<Uint8List?> pick() async {
+    if (pickError != null) throw pickError!;
+    return toPick;
+  }
 }
 
 void main() {
@@ -187,5 +191,13 @@ void main() {
     await tester.pumpAndSettle();
     expect(restored!.credentials.single.title, 'Почта');
     expect(find.textContaining('Добавлено записей: 1'), findsOneWidget);
+  });
+  testWidgets('импорт: слишком большой файл не читается', (tester) async {
+    final files = FakeFiles()..pickError = const BackupFileTooLargeException();
+    await open(tester, files);
+    await tester.tap(find.text('Импорт'));
+    await tester.pumpAndSettle();
+    expect(find.byType(TextFormField), findsNothing);
+    expect(find.byType(SnackBar), findsOneWidget);
   });
 }

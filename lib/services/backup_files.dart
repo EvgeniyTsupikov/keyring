@@ -52,14 +52,22 @@ class PlatformBackupFiles implements BackupFiles {
   Future<Uint8List?> pick() async {
     // Фильтр по расширению .keyring на Android ненадёжен — показываем все файлы,
     // формат проверяется при чтении.
-    final result = await FilePicker.pickFiles(withData: true);
-    final file = result?.files.single;
-    if (file == null) return null;
-    if (file.bytes != null) return file.bytes;
-    if (file.path != null) return File(file.path!).readAsBytes();
-    return null;
+    final files = await FilePicker.pickFiles();
+    if (files.isEmpty) return null;
+    final file = files.first;
+    // Слишком большой файл не читаем в память целиком.
+    final length = file.lengthSync() ?? await file.length();
+    if (length != null && length > maxBackupBytes) {
+      throw const BackupFileTooLargeException();
+    }
+    return file.readAsBytes();
   }
 }
 
 /// Предельный размер файла копии при импорте.
+/// Выбранный файл больше [maxBackupBytes].
+class BackupFileTooLargeException implements Exception {
+  const BackupFileTooLargeException();
+}
+
 const int maxBackupBytes = 50 * 1024 * 1024;

@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/app_localizations.dart';
@@ -135,7 +137,14 @@ class BackupPage extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
     try {
-      final bytes = await files.pick();
+      final Uint8List? picked;
+      try {
+        picked = await files.pick();
+      } on BackupFileTooLargeException {
+        messenger.showSnackBar(SnackBar(content: Text(l10n.importTooLarge)));
+        return;
+      }
+      final bytes = picked;
       if (bytes == null || !context.mounted) return;
       if (bytes.length > maxBackupBytes) {
         messenger.showSnackBar(SnackBar(content: Text(l10n.importTooLarge)));
