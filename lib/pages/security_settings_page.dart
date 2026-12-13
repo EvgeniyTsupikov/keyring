@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../l10n/app_localizations.dart';
 import '../services/device_authenticator.dart';
 import '../services/security_settings.dart';
+import '../widgets/confirm_identity.dart';
 import '../widgets/security_scope.dart';
 import 'pin_pages.dart';
 
@@ -13,32 +14,12 @@ import 'pin_pages.dart';
 class SecuritySettingsPage extends StatelessWidget {
   const SecuritySettingsPage({super.key});
 
-  /// Подтверждение личности текущим способом входа.
-  static Future<bool> _confirmIdentity(
-    BuildContext context,
-    SecuritySettings settings,
-  ) async {
-    if (!settings.lockEnabled) return true;
-    if (settings.method == LockMethod.pin) {
-      final ok = await Navigator.of(context).push<bool>(
-        MaterialPageRoute(builder: (_) => VerifyPinPage(settings: settings)),
-      );
-      return ok ?? false;
-    }
-    final reason = AppLocalizations.of(context).confirmIdentityReason;
-    final outcome = await AuthActivity.run(
-      () => settings.authenticator.authenticate(reason),
-    );
-    // Блокировки экрана на телефоне нет — подтверждать нечем, защиты и так нет.
-    return outcome != AuthOutcome.failed;
-  }
-
   Future<void> _toggleLock(
     BuildContext context,
     SecuritySettings settings,
     bool enable,
   ) async {
-    if (!enable && !await _confirmIdentity(context, settings)) return;
+    if (!enable && !await confirmIdentity(context, settings)) return;
     await settings.setLockEnabled(enable);
   }
 
@@ -49,7 +30,7 @@ class SecuritySettingsPage extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
     final navigator = Navigator.of(context);
-    if (!await _confirmIdentity(context, settings)) return;
+    if (!await confirmIdentity(context, settings)) return;
     final pin = await navigator.push<String>(
       MaterialPageRoute(builder: (_) => const SetPinPage()),
     );
@@ -64,7 +45,7 @@ class SecuritySettingsPage extends StatelessWidget {
   ) async {
     final l10n = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
-    if (!await _confirmIdentity(context, settings)) return;
+    if (!await confirmIdentity(context, settings)) return;
     // Убеждаемся, что блокировка телефона есть и работает.
     final outcome = await AuthActivity.run(
       () => settings.authenticator.authenticate(l10n.confirmIdentityReason),

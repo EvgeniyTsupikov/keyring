@@ -52,6 +52,15 @@ MaterialApp
   `v2:<iv>:<cipher>`, старый формат без префикса читается с общим IV.
 - `lib/services/database_helper.dart` — Hive-боксы `credentials`, `folders`;
   `StorageOpenException` вместо удаления данных.
+- `lib/services/backup_service.dart` — формат файла копии: JSON
+  `{format: keyring-backup, version: 1, kdf, cipher, data}`, PBKDF2-SHA256
+  (300 000 итераций) + AES-256-GCM, AAD `keyring-backup-v1`. `collect` /
+  `restore` (слияние папок по названию, пропуск дубликатов).
+- `lib/services/backup_files.dart` — `BackupFiles`: сохранить (`file_picker`),
+  отправить (`share_plus`, временный каталог), выбрать файл.
+- `lib/pages/backup_page.dart` — экран экспорта/импорта.
+- `lib/widgets/confirm_identity.dart` — подтверждение личности (PIN или
+  телефон) перед опасными действиями.
 - `lib/l10n/` — ARB-файлы (ru — шаблон, en) и сгенерированные классы.
 - `lib/pages/` — экраны списка, редактирования записи/папки, настроек.
 - `android/.../MainActivity.kt` — `FlutterFragmentActivity` (нужна

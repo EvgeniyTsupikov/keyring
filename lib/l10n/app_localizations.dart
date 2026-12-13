@@ -448,6 +448,192 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Очистить'**
   String get debugLogClear;
+
+  /// No description provided for @backupTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Резервная копия'**
+  String get backupTitle;
+
+  /// No description provided for @backupSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Экспорт и импорт через файл'**
+  String get backupSubtitle;
+
+  /// No description provided for @backupDescription.
+  ///
+  /// In ru, this message translates to:
+  /// **'Копия — один файл, зашифрованный паролем, который вы зададите при экспорте. Без этого пароля файл не открыть, а восстановить пароль нельзя. Импорт добавляет записи к существующим и ничего не удаляет.'**
+  String get backupDescription;
+
+  /// No description provided for @exportTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Экспорт'**
+  String get exportTitle;
+
+  /// No description provided for @exportSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сохранить все записи в зашифрованный файл'**
+  String get exportSubtitle;
+
+  /// No description provided for @importTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Импорт'**
+  String get importTitle;
+
+  /// No description provided for @importSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добавить записи из файла резервной копии'**
+  String get importSubtitle;
+
+  /// No description provided for @exportReason.
+  ///
+  /// In ru, this message translates to:
+  /// **'Подтвердите, что это вы, чтобы выгрузить пароли'**
+  String get exportReason;
+
+  /// No description provided for @backupPasswordTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пароль резервной копии'**
+  String get backupPasswordTitle;
+
+  /// No description provided for @backupPasswordHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не короче 8 символов. Запомните его: без пароля копию не открыть.'**
+  String get backupPasswordHint;
+
+  /// No description provided for @backupPasswordField.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пароль'**
+  String get backupPasswordField;
+
+  /// No description provided for @backupPasswordRepeat.
+  ///
+  /// In ru, this message translates to:
+  /// **'Повторите пароль'**
+  String get backupPasswordRepeat;
+
+  /// No description provided for @backupPasswordEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'Введите пароль'**
+  String get backupPasswordEmpty;
+
+  /// No description provided for @backupPasswordTooShort.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не короче 8 символов'**
+  String get backupPasswordTooShort;
+
+  /// No description provided for @backupPasswordMismatch.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пароли не совпадают'**
+  String get backupPasswordMismatch;
+
+  /// No description provided for @cancel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отмена'**
+  String get cancel;
+
+  /// No description provided for @next.
+  ///
+  /// In ru, this message translates to:
+  /// **'Далее'**
+  String get next;
+
+  /// No description provided for @pleaseWait.
+  ///
+  /// In ru, this message translates to:
+  /// **'Подождите…'**
+  String get pleaseWait;
+
+  /// No description provided for @exportSave.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сохранить на устройстве'**
+  String get exportSave;
+
+  /// No description provided for @exportShare.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отправить'**
+  String get exportShare;
+
+  /// No description provided for @exportSaved.
+  ///
+  /// In ru, this message translates to:
+  /// **'Копия сохранена'**
+  String get exportSaved;
+
+  /// No description provided for @exportEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нет записей для экспорта'**
+  String get exportEmpty;
+
+  /// No description provided for @exportSkipped.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не удалось расшифровать записей: {count}. В копию они не попали.'**
+  String exportSkipped(int count);
+
+  /// No description provided for @importPasswordTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пароль от файла'**
+  String get importPasswordTitle;
+
+  /// No description provided for @importWrongPassword.
+  ///
+  /// In ru, this message translates to:
+  /// **'Неверный пароль или файл повреждён'**
+  String get importWrongPassword;
+
+  /// No description provided for @importBadFile.
+  ///
+  /// In ru, this message translates to:
+  /// **'Это не файл резервной копии Ключницы'**
+  String get importBadFile;
+
+  /// No description provided for @importTooLarge.
+  ///
+  /// In ru, this message translates to:
+  /// **'Файл слишком большой'**
+  String get importTooLarge;
+
+  /// No description provided for @importConfirm.
+  ///
+  /// In ru, this message translates to:
+  /// **'В файле записей: {credentials}, папок: {folders}. Добавить их к существующим? Ничего не удалится.'**
+  String importConfirm(int credentials, int folders);
+
+  /// No description provided for @importAdd.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добавить'**
+  String get importAdd;
+
+  /// No description provided for @importDone.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добавлено записей: {added}, папок: {folders}. Пропущено дубликатов: {skipped}.'**
+  String importDone(int added, int folders, int skipped);
+
+  /// No description provided for @backupFailed.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не удалось выполнить операцию. Подробности — в журнале отладки.'**
+  String get backupFailed;
 }
 
 class _AppLocalizationsDelegate

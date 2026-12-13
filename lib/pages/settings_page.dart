@@ -4,6 +4,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 import '../l10n/app_localizations.dart';
 import '../services/app_prefs.dart';
 import '../services/database_helper.dart';
+import 'backup_page.dart';
 import 'debug_log_page.dart';
 import 'security_settings_page.dart';
 
@@ -177,6 +178,23 @@ class _SettingsPageState extends State<SettingsPage> {
               context,
               MaterialPageRoute(builder: (_) => const SecuritySettingsPage()),
             ),
+          ),
+          const Divider(),
+
+          // Резервная копия
+          ListTile(
+            leading: const Icon(Icons.import_export),
+            title: Text(AppLocalizations.of(context).backupTitle),
+            subtitle: Text(AppLocalizations.of(context).backupSubtitle),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () async {
+              await Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const BackupPage()),
+              );
+              // После импорта меняется статистика.
+              _loadStatistics();
+            },
           ),
           const Divider(),
 

@@ -75,5 +75,66 @@
   "debugLogEmpty": "Журнал пуст",
   "debugLogCopy": "Копировать",
   "debugLogCopied": "Журнал скопирован",
-  "debugLogClear": "Очистить"
+  "debugLogClear": "Очистить",
+  "backupTitle": "Резервная копия",
+  "backupSubtitle": "Экспорт и импорт через файл",
+  "backupDescription": "Копия — один файл, зашифрованный паролем, который вы зададите при экспорте. Без этого пароля файл не открыть, а восстановить пароль нельзя. Импорт добавляет записи к существующим и ничего не удаляет.",
+  "exportTitle": "Экспорт",
+  "exportSubtitle": "Сохранить все записи в зашифрованный файл",
+  "importTitle": "Импорт",
+  "importSubtitle": "Добавить записи из файла резервной копии",
+  "exportReason": "Подтвердите, что это вы, чтобы выгрузить пароли",
+  "backupPasswordTitle": "Пароль резервной копии",
+  "backupPasswordHint": "Не короче 8 символов. Запомните его: без пароля копию не открыть.",
+  "backupPasswordField": "Пароль",
+  "backupPasswordRepeat": "Повторите пароль",
+  "backupPasswordEmpty": "Введите пароль",
+  "backupPasswordTooShort": "Не короче 8 символов",
+  "backupPasswordMismatch": "Пароли не совпадают",
+  "cancel": "Отмена",
+  "next": "Далее",
+  "pleaseWait": "Подождите…",
+  "exportSave": "Сохранить на устройстве",
+  "exportShare": "Отправить",
+  "exportSaved": "Копия сохранена",
+  "exportEmpty": "Нет записей для экспорта",
+  "exportSkipped": "Не удалось расшифровать записей: {count}. В копию они не попали.",
+  "@exportSkipped": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importPasswordTitle": "Пароль от файла",
+  "importWrongPassword": "Неверный пароль или файл повреждён",
+  "importBadFile": "Это не файл резервной копии Ключницы",
+  "importTooLarge": "Файл слишком большой",
+  "importConfirm": "В файле записей: {credentials}, папок: {folders}. Добавить их к существующим? Ничего не удалится.",
+  "@importConfirm": {
+    "placeholders": {
+      "credentials": {
+        "type": "int"
+      },
+      "folders": {
+        "type": "int"
+      }
+    }
+  },
+  "importAdd": "Добавить",
+  "importDone": "Добавлено записей: {added}, папок: {folders}. Пропущено дубликатов: {skipped}.",
+  "@importDone": {
+    "placeholders": {
+      "added": {
+        "type": "int"
+      },
+      "folders": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "backupFailed": "Не удалось выполнить операцию. Подробности — в журнале отладки."
 }

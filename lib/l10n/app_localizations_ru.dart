@@ -205,4 +205,106 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get debugLogClear => 'Очистить';
+
+  @override
+  String get backupTitle => 'Резервная копия';
+
+  @override
+  String get backupSubtitle => 'Экспорт и импорт через файл';
+
+  @override
+  String get backupDescription =>
+      'Копия — один файл, зашифрованный паролем, который вы зададите при экспорте. Без этого пароля файл не открыть, а восстановить пароль нельзя. Импорт добавляет записи к существующим и ничего не удаляет.';
+
+  @override
+  String get exportTitle => 'Экспорт';
+
+  @override
+  String get exportSubtitle => 'Сохранить все записи в зашифрованный файл';
+
+  @override
+  String get importTitle => 'Импорт';
+
+  @override
+  String get importSubtitle => 'Добавить записи из файла резервной копии';
+
+  @override
+  String get exportReason => 'Подтвердите, что это вы, чтобы выгрузить пароли';
+
+  @override
+  String get backupPasswordTitle => 'Пароль резервной копии';
+
+  @override
+  String get backupPasswordHint =>
+      'Не короче 8 символов. Запомните его: без пароля копию не открыть.';
+
+  @override
+  String get backupPasswordField => 'Пароль';
+
+  @override
+  String get backupPasswordRepeat => 'Повторите пароль';
+
+  @override
+  String get backupPasswordEmpty => 'Введите пароль';
+
+  @override
+  String get backupPasswordTooShort => 'Не короче 8 символов';
+
+  @override
+  String get backupPasswordMismatch => 'Пароли не совпадают';
+
+  @override
+  String get cancel => 'Отмена';
+
+  @override
+  String get next => 'Далее';
+
+  @override
+  String get pleaseWait => 'Подождите…';
+
+  @override
+  String get exportSave => 'Сохранить на устройстве';
+
+  @override
+  String get exportShare => 'Отправить';
+
+  @override
+  String get exportSaved => 'Копия сохранена';
+
+  @override
+  String get exportEmpty => 'Нет записей для экспорта';
+
+  @override
+  String exportSkipped(int count) {
+    return 'Не удалось расшифровать записей: $count. В копию они не попали.';
+  }
+
+  @override
+  String get importPasswordTitle => 'Пароль от файла';
+
+  @override
+  String get importWrongPassword => 'Неверный пароль или файл повреждён';
+
+  @override
+  String get importBadFile => 'Это не файл резервной копии Ключницы';
+
+  @override
+  String get importTooLarge => 'Файл слишком большой';
+
+  @override
+  String importConfirm(int credentials, int folders) {
+    return 'В файле записей: $credentials, папок: $folders. Добавить их к существующим? Ничего не удалится.';
+  }
+
+  @override
+  String get importAdd => 'Добавить';
+
+  @override
+  String importDone(int added, int folders, int skipped) {
+    return 'Добавлено записей: $added, папок: $folders. Пропущено дубликатов: $skipped.';
+  }
+
+  @override
+  String get backupFailed =>
+      'Не удалось выполнить операцию. Подробности — в журнале отладки.';
 }

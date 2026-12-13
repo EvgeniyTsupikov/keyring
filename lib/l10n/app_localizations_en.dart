@@ -202,4 +202,106 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get debugLogClear => 'Clear';
+
+  @override
+  String get backupTitle => 'Backup';
+
+  @override
+  String get backupSubtitle => 'Export and import via file';
+
+  @override
+  String get backupDescription =>
+      'A backup is a single file encrypted with a password you set when exporting. Without it the file can\'t be opened, and the password can\'t be recovered. Import adds entries to your current ones and deletes nothing.';
+
+  @override
+  String get exportTitle => 'Export';
+
+  @override
+  String get exportSubtitle => 'Save all entries to an encrypted file';
+
+  @override
+  String get importTitle => 'Import';
+
+  @override
+  String get importSubtitle => 'Add entries from a backup file';
+
+  @override
+  String get exportReason => 'Confirm it\'s you to export your passwords';
+
+  @override
+  String get backupPasswordTitle => 'Backup password';
+
+  @override
+  String get backupPasswordHint =>
+      'At least 8 characters. Remember it: without it the backup can\'t be opened.';
+
+  @override
+  String get backupPasswordField => 'Password';
+
+  @override
+  String get backupPasswordRepeat => 'Repeat password';
+
+  @override
+  String get backupPasswordEmpty => 'Enter the password';
+
+  @override
+  String get backupPasswordTooShort => 'At least 8 characters';
+
+  @override
+  String get backupPasswordMismatch => 'Passwords don\'t match';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get next => 'Next';
+
+  @override
+  String get pleaseWait => 'Please wait…';
+
+  @override
+  String get exportSave => 'Save on device';
+
+  @override
+  String get exportShare => 'Send';
+
+  @override
+  String get exportSaved => 'Backup saved';
+
+  @override
+  String get exportEmpty => 'Nothing to export';
+
+  @override
+  String exportSkipped(int count) {
+    return '$count entries couldn\'t be decrypted and were not included.';
+  }
+
+  @override
+  String get importPasswordTitle => 'Backup file password';
+
+  @override
+  String get importWrongPassword => 'Wrong password or damaged file';
+
+  @override
+  String get importBadFile => 'This is not a Keyring backup file';
+
+  @override
+  String get importTooLarge => 'The file is too large';
+
+  @override
+  String importConfirm(int credentials, int folders) {
+    return 'The file has $credentials entries and $folders folders. Add them to your current ones? Nothing will be deleted.';
+  }
+
+  @override
+  String get importAdd => 'Add';
+
+  @override
+  String importDone(int added, int folders, int skipped) {
+    return 'Added $added entries and $folders folders. Skipped $skipped duplicates.';
+  }
+
+  @override
+  String get backupFailed =>
+      'The operation failed. See the debug log for details.';
 }

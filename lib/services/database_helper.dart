@@ -49,6 +49,10 @@ class DatabaseHelper {
   /// Есть ли сохранённые учётные записи. Вызывать после [init].
   bool get hasCredentials => _credentialsBox?.isNotEmpty ?? false;
 
+  /// Сколько учётных записей лежит в хранилище, включая те, что не удалось
+  /// расшифровать. Вызывать после [init].
+  int get storedCredentialCount => _credentialsBox?.length ?? 0;
+
   // ========== Методы для работы с учетными записями ==========
 
   /// Добавить новую учетную запись

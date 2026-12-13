@@ -281,6 +281,8 @@ class _KeyRingPageState extends State<KeyRingPage> {
                   ),
                 ),
               );
+              // Импорт в настройках мог добавить записи.
+              _loadData();
             },
           ),
         ],
