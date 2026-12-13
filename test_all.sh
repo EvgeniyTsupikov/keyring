@@ -15,10 +15,5 @@ fi
 echo "Flutter: $(flutter --version | head -n 1)"
 echo "Запуск unit-тестов..."
 
-flutter test \
-  test/database_helper_test.dart \
-  test/credential_model_test.dart \
-  test/encryption_service_test.dart
-
-echo
-echo "Все unit-тесты завершены успешно."
+# Все файлы из test/ — новые тесты подхватываются сами.
+flutter test

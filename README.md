@@ -1,26 +1,72 @@
-# keyring
+# Ключница (Keyring)
 
-A new Flutter project.
+Приложение для локального хранения логинов и паролей на Flutter. Данные не
+покидают устройство: ни сервера, ни синхронизации.
 
-## Getting Started
+## Возможности
 
-This project is a starting point for a Flutter application.
+- Учётные записи: название, логин, пароль, сайт, заметки, свои поля.
+- Папки с цветами, поиск, копирование в буфер обмена.
+- Тёмная (по умолчанию) и светлая тема; русский и английский интерфейс.
+- Экспорт и импорт через зашифрованный файл (Настройки → Резервная копия):
+  сохранить на устройстве или отправить; импорт только добавляет записи.
+- При первом запуске — окно с описанием и выбором языка и темы.
 
-A few resources to get you started if this is your first Flutter project:
+## Безопасность
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+- Пароли шифруются AES-256; у каждой записи свой случайный IV.
+- Ключ шифрования хранится в защищённом хранилище платформы (на Android —
+  под защитой Android Keystore), а не открытым текстом.
+- Вход — по блокировке экрана телефона (отпечаток, лицо, PIN-код, графический
+  ключ) или по отдельному PIN-коду Ключницы; защиту можно выключить
+  (Настройки → Безопасность). Через 30 секунд в фоне приложение снова
+  запирается. После 5 неверных PIN-кодов — пауза.
+- Скриншоты и запись экрана по умолчанию запрещены (`FLAG_SECURE`), превью в
+  списке недавних приложений скрыто; разрешаются в настройках.
+- Журнал отладки (Настройки → Для разработчика) — только события и ошибки,
+  без паролей и записей; хранится в памяти до закрытия приложения.
+- Файл резервной копии зашифрован AES-256-GCM паролем копии (PBKDF2-SHA256,
+  300 000 итераций). Без пароля его не открыть — и восстановить пароль нельзя.
+- Резервное копирование Android выключено: ключ из Keystore не переносится,
+  и копия без него была бы нечитаемой.
+- Если хранилище не открылось, данные не удаляются — показывается экран с
+  кнопкой «Повторить».
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+**Важно:** на телефоне должна быть задана блокировка экрана. Без неё приложение
+запереть нечем, о чём оно предупреждает при входе.
 
-## Tests
-
-Run all unit tests with:
+## Сборка и проверка
 
 ```bash
-./test_all.sh
+flutter pub get
+flutter analyze     # без замечаний
+flutter test        # или ./test_all.sh
+flutter build apk --release
 ```
 
-If Flutter is not installed, the script exits with a clear error.
+CI (`.github/workflows/ci.yml`) на каждый пуш прогоняет анализ и тесты и
+собирает APK. Сборка из `main`, `beta` и `claude/**` публикуется в пре-релиз
+[dev](https://github.com/EvgeniyTsupikov/keyring/releases/tag/dev):
+
+- `keyring-dev.apk` — основная версия;
+- `keyring-test.apk` — тестовая «keyring (тест)» (`com.example.keyring.test`):
+  ставится рядом с основной, данные у неё свои. Локально:
+  `KEYRING_TEST_BUILD=true flutter build apk --release`.
+
+Без секретов подписи (`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`,
+`ANDROID_KEY_PASSWORD`) APK подписывается случайным debug-ключом и не
+устанавливается поверх предыдущей версии.
+
+## Ветки
+
+- `main` — стабильная версия.
+- `beta` — тестовая: сюда приходят PR; в `main` — после проверки на телефоне.
+
+## Лицензия
+
+[GNU GPL v3](LICENSE) с дополнительным условием о сохранении указания авторства
+(раздел 7(b)) — см. [NOTICE.md](NOTICE.md). Использовать, изменять и
+распространять можно, если исходный код остаётся открытым под той же
+лицензией, а автор указан.
+
+© 2026 Evgeniy Tsupikov

@@ -1,5 +1,5 @@
 import 'dart:math';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../models/credential.dart';
 import '../models/folder.dart';
 import '../services/database_helper.dart';
@@ -265,7 +265,10 @@ class _CredentialEditPageState extends State<CredentialEditPage> {
           SizedBox(
             width: 120,
             child: DropdownButtonFormField<String>(
-              value: _customFieldTypes[key] ?? 'text',
+              // initialValue читается только при создании поля, поэтому ключ
+              // пересоздаёт его при смене типа или строки — как прежний value.
+              key: ValueKey('$key:${_customFieldTypes[key] ?? 'text'}'),
+              initialValue: _customFieldTypes[key] ?? 'text',
               decoration: const InputDecoration(
                 labelText: 'Тип',
                 border: OutlineInputBorder(),

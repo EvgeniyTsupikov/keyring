@@ -1,7 +1,12 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import '../l10n/app_localizations.dart';
+import '../services/app_prefs.dart';
 import '../services/database_helper.dart';
+import 'backup_page.dart';
+import 'debug_log_page.dart';
+import 'security_settings_page.dart';
 
 class SettingsPage extends StatefulWidget {
   final ValueChanged<bool>? onThemeChanged;
@@ -14,14 +19,14 @@ class SettingsPage extends StatefulWidget {
 }
 
 class _SettingsPageState extends State<SettingsPage> {
-  bool _isDarkMode = false;
+  bool _isDarkMode = AppPrefs.defaultDark;
   String _currentLanguage = 'ru';
   Map<String, int> _statistics = {
     'credentials': 0,
     'folders': 0,
     'sites': 0,
   };
-  String _appVersion = '1.0.0';
+  String _appVersion = '1.1.0';
 
   @override
   void initState() {
@@ -34,8 +39,8 @@ class _SettingsPageState extends State<SettingsPage> {
   Future<void> _loadSettings() async {
     final prefs = await SharedPreferences.getInstance();
     setState(() {
-      _isDarkMode = prefs.getBool('isDarkTheme') ?? false;
-      _currentLanguage = prefs.getString('languageCode') ?? 'ru';
+      _isDarkMode = prefs.getBool(AppPrefs.darkThemeKey) ?? AppPrefs.defaultDark;
+      _currentLanguage = prefs.getString(AppPrefs.languageKey) ?? AppPrefs.defaultLanguage;
     });
   }
 
@@ -56,7 +61,7 @@ class _SettingsPageState extends State<SettingsPage> {
     } catch (e) {
       // Если не удалось получить версию, используем версию из pubspec.yaml
       setState(() {
-        _appVersion = '1.0.0';
+        _appVersion = '1.1.0';
       });
     }
   }
@@ -66,7 +71,7 @@ class _SettingsPageState extends State<SettingsPage> {
       _isDarkMode = value;
     });
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setBool('isDarkTheme', value);
+    await prefs.setBool(AppPrefs.darkThemeKey, value);
     widget.onThemeChanged?.call(value);
   }
 
@@ -75,7 +80,7 @@ class _SettingsPageState extends State<SettingsPage> {
       _currentLanguage = languageCode;
     });
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setString('languageCode', languageCode);
+    await prefs.setString(AppPrefs.languageKey, languageCode);
     final locale = Locale(languageCode);
     widget.onLanguageChanged?.call(locale);
   }
@@ -163,6 +168,58 @@ class _SettingsPageState extends State<SettingsPage> {
           ),
           const Divider(),
           
+          // Безопасность
+          ListTile(
+            leading: const Icon(Icons.security),
+            title: Text(AppLocalizations.of(context).securityTitle),
+            subtitle: Text(AppLocalizations.of(context).securitySubtitle),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const SecuritySettingsPage()),
+            ),
+          ),
+          const Divider(),
+
+          // Резервная копия
+          ListTile(
+            leading: const Icon(Icons.import_export),
+            title: Text(AppLocalizations.of(context).backupTitle),
+            subtitle: Text(AppLocalizations.of(context).backupSubtitle),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () async {
+              await Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const BackupPage()),
+              );
+              // После импорта меняется статистика.
+              _loadStatistics();
+            },
+          ),
+          const Divider(),
+
+          // Для разработчика
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+            child: Text(
+              AppLocalizations.of(context).developerTitle,
+              style: Theme.of(context).textTheme.titleSmall,
+            ),
+          ),
+          ListTile(
+            leading: const Icon(Icons.bug_report_outlined),
+            title: Text(AppLocalizations.of(context).debugLogTitle),
+            subtitle: Text(AppLocalizations.of(context).debugLogSubtitle),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => DebugLogPage(header: 'Keyring $_appVersion'),
+              ),
+            ),
+          ),
+          const Divider(),
+
           // О приложении
           ListTile(
             leading: const Icon(Icons.info),
@@ -180,6 +237,11 @@ class _SettingsPageState extends State<SettingsPage> {
                   Text(isRussian 
                       ? 'Приложение для безопасного хранения логинов и паролей.'
                       : 'Application for secure storage of usernames and passwords.'),
+                  // Указание авторства и лицензии обязательно (GPL-3.0, п. 7(b)).
+                  const SizedBox(height: 12),
+                  Text(AppLocalizations.of(context).aboutAuthor),
+                  const SizedBox(height: 8),
+                  Text(AppLocalizations.of(context).aboutLicense),
                 ],
               );
             },

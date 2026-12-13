@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import '../models/credential.dart';
 import '../models/folder.dart';
 import '../services/database_helper.dart';
+import '../services/debug_log.dart';
 import 'credential_edit_page.dart';
 import 'folder_edit_page.dart';
 import 'settings_page.dart';
@@ -55,6 +56,7 @@ class _KeyRingPageState extends State<KeyRingPage> {
         });
       }
     } catch (e) {
+      DebugLog.instance.error('Загрузка записей', e);
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
@@ -142,6 +144,7 @@ class _KeyRingPageState extends State<KeyRingPage> {
       ),
     );
 
+    if (!mounted) return;
     if (result == 'folder') {
       final folderResult = await Navigator.push(
         context,
@@ -278,6 +281,8 @@ class _KeyRingPageState extends State<KeyRingPage> {
                   ),
                 ),
               );
+              // Импорт в настройках мог добавить записи.
+              _loadData();
             },
           ),
         ],

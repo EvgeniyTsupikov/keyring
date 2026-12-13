@@ -1,20 +1,45 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:keyring/main.dart';
+import 'package:keyring/services/device_authenticator.dart';
+import 'package:keyring/services/security_settings.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'test_app.dart';
 
 void main() {
-  testWidgets('App loads successfully', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp(initialDark: false, initialLocale: Locale('ru')));
+  setUp(() => SharedPreferences.setMockInitialValues({}));
 
-    // Verify that the app title is displayed
-    expect(find.text('Ключница'), findsOneWidget);
+  testWidgets('приложение стартует запертым', (WidgetTester tester) async {
+    final auth = FakeAuthenticator([AuthOutcome.failed]);
+    await tester.pumpWidget(
+      MyApp(
+        initialDark: false,
+        initialLocale: const Locale('ru'),
+        security: SecuritySettings(authenticator: auth),
+        openStorage: () async {},
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(auth.calls, 1);
+    expect(find.text('Ключница заблокирована'), findsOneWidget);
+  });
+
+  testWidgets('английский интерфейс экрана блокировки', (tester) async {
+    await tester.pumpWidget(
+      MyApp(
+        initialDark: false,
+        initialLocale: const Locale('en'),
+        security: SecuritySettings(
+          authenticator: FakeAuthenticator([AuthOutcome.failed]),
+        ),
+        openStorage: () async {},
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Keyring is locked'), findsOneWidget);
+    expect(find.text('Unlock'), findsOneWidget);
   });
 }
